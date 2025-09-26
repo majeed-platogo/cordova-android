@@ -24,6 +24,8 @@ import org.apache.cordova.ConfigXmlParser;
 import org.apache.cordova.LOG;
 import org.apache.cordova.AllowList;
 import org.apache.cordova.CordovaPreferences;
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.xmlpull.v1.XmlPullParser;
 
 import android.content.Context;
@@ -156,5 +158,15 @@ public class AllowListPlugin extends CordovaPlugin {
 
     public void setAllowedRequests(AllowList allowedRequests) {
         this.allowedRequests = allowedRequests;
+    }
+
+    public boolean execute(String action, JSONArray args, CallbackContext callbackContext) throws JSONException {
+        if ("addDynamicAllowedUrl".equals(action)) {
+            String url = args.getString(0);
+            allowedNavigations.addAllowListEntry(url, false);
+            callbackContext.success("URL added to dynamic allow list.");
+            return true;
+        }
+        return false;
     }
 }

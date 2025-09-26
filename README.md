@@ -59,6 +59,12 @@ cordova platform add android
 
 Import project in Android Studio through _File > Open_ and targeting `/path/to/your-cdv-project/platforms/android/`.
 
+## Updating
+
+To sync with the latest changes from the original cordova-android repo, simply pull the branch and rebase.
+
+```bash
+
 ## How to Test Repo Development
 
 ```bash
